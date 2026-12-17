@@ -2,6 +2,8 @@
 
 **What the recipient can see that you can't.**
 
+**▶ Try it live: https://hgarg9430.github.io/BeforeYouSend/** — no install, runs entirely in your browser tab.
+
 Drop a file you're about to share — Excel, Word, PowerPoint, PDF, photo, CSV, ZIP — and get an instant report card of the hidden content the recipient could find. Then download a cleaned copy.
 
 **100% local.** The web app runs entirely in your browser; the CLI runs entirely on your machine. Nothing is uploaded, ever. That is the whole point: a tool that checks your confidential files should never see them on a server.
@@ -21,7 +23,7 @@ That file is not rare. Hidden sheets, tracked deletions that still read perfectl
 3. Read the report: 🔴 very-hidden sheet with individual CTCs, PANs and bank accounts · 🔴 a comment saying *"Do NOT share raw sheet"* · 🟠 hidden row · 🟠 confidential metadata. Verdict: **DO NOT SEND**.
 4. Click **Download cleaned copy**, re-scan it, watch it go green.
 
-The horror file is also in [`demo/`](demo/) if you want to open it yourself. You'll see one innocent sheet. The raw salary sheet is in there right now, invisible. All data is fake.
+Want to open the horror file yourself? Generate it with [`demo/make_horror_file.py`](demo/make_horror_file.py) (see [Demo file](#demo-file) below) — the generated `.xlsx` is deliberately not committed to this repo. You'll see one innocent sheet; the raw salary sheet is in there too, invisible. All data is fake.
 
 ## What it checks
 
@@ -56,7 +58,7 @@ Your original file is never modified. Other formats are report-only in v1.
 
 ### Web (no install)
 
-Open `index.html` in any modern browser, or serve the folder with GitHub Pages / any static host. Drag, drop, read, clean. JSZip is inlined into the page, so it makes **zero network requests** and works fully offline — download the single HTML file and it runs with your Wi-Fi off. Your files never leave the tab.
+Use the live version at **https://hgarg9430.github.io/BeforeYouSend/**, open `index.html` in any modern browser, or serve the folder with GitHub Pages / any static host. Drag, drop, read, clean. JSZip is inlined into the page, so it makes **zero network requests** and works fully offline — download the single HTML file and it runs with your Wi-Fi off. Your files never leave the tab.
 
 ### CLI (Python 3, standard library only)
 

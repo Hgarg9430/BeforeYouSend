@@ -13,3 +13,6 @@ Thumbs.db
 # Local test outputs (never commit real files people scanned!)
 *_cleaned.*
 *.local.*
+
+# Generated horror demo file (regenerate with demo/make_horror_file.py)
+demo/Q3_Summary_for_client.xlsx
