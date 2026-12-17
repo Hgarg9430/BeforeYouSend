@@ -150,7 +150,23 @@ function localName(el){ return el.localName || el.tagName.split(":").pop(); }
 function findAll(root, name){
   return [...root.getElementsByTagName("*")].filter(el => localName(el) === name);
 }
-function allText(root){ return root ? root.textContent.replace(/\s+/g," ").trim() : ""; }
+function allText(root){
+  if(!root) return "";
+  // A Document node's textContent is null per DOM spec — read its root element.
+  const node = root.nodeType === 9 ? root.documentElement : root;
+  if(!node) return "";
+  // Join text nodes with spaces: raw textContent concatenates neighbours
+  // ("ABCDE1234F50100234567890"), which breaks ID-pattern word boundaries.
+  const doc = node.ownerDocument || root;
+  if(doc && doc.createTreeWalker && typeof NodeFilter !== "undefined"){
+    const walker = doc.createTreeWalker(node, NodeFilter.SHOW_TEXT);
+    const parts = [];
+    let t;
+    while((t = walker.nextNode())) if(t.nodeValue && t.nodeValue.trim()) parts.push(t.nodeValue);
+    return parts.join(" ").replace(/\s+/g," ").trim();
+  }
+  return (node.textContent || "").replace(/\s+/g," ").trim();
+}
 
 async function partText(zip, name){
   const f = zip.file(name); return f ? await f.async("string") : null;
@@ -189,9 +205,9 @@ async function checkMetadata(zip, findings){
     const doc = await partXml(zip, part); if(!doc) continue;
     for(const el of doc.getElementsByTagName("*")){
       const name = localName(el);
-      if(METADATA_FIELDS[name] && el.textContent.trim())
+      if(METADATA_FIELDS[name] && (el.textContent || "").trim())
         findings.push({severity:"orange", category:"Metadata",
-          title:`${METADATA_FIELDS[name]}: ${el.textContent.trim()}`,
+          title:`${METADATA_FIELDS[name]}: ${(el.textContent || "").trim()}`,
           detail:`Stored in ${part}; visible to anyone who opens file properties.`});
     }
   }
@@ -804,7 +820,7 @@ function verdictOf(findings){
   if(findings.length) return ["yellow", "MINOR FINDINGS"];
   return ["green", "NO HIDDEN CONTENT FOUND"];
 }
-function esc(s){ const d = document.createElement("div"); d.textContent = s; return d.innerHTML; }
+function esc(s){ const d = document.createElement("div"); d.textContent = s == null ? "" : String(s); return d.innerHTML; }
 
 let current = null; // {name, arrayBuffer, kind}
 
